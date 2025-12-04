@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen del Proyecto - Blog de Arquitectura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .structure {
+            background: #f9f9f9;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .features-list li {
+            padding: 8px;
+            margin: 5px 0;
+            background: white;
+            border-left: 3px solid #27ae60;
+            padding-left: 15px;
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .author-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .posts-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .post-card {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .post-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .post-card .count {
+            font-size: 2em;
+            color: #3498db;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .post-card .description {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .structure {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h1>📚 Blog de Arquitectura de Software</h1>
+            <p class="subtitle">Un recurso educativo completo y profesional</p>
+        </div>
+
+        <div class="author-info">
+            <h2>Autor: Dora Milena Muñoz Rivera</h2>
+            <p>Universidad UNINCCA - Diciembre 2025</p>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">📋 Contenido del Proyecto</h2>
+
+        <div class="posts-overview">
+            <div class="post-card">
+                <h3>POST 1</h3>
+                <p>¿Qué es la Arquitectura de Software?</p>
+                <div class="count">7</div>
+                <p class="description">Secciones principales</p>
+            </div>
+            <div class="post-card">
+                <h3>POST 2</h3>
+                <p>Estilos Arquitectónicos más utilizados</p>
+                <div class="count">8</div>
+                <p class="description">Secciones principales</p>
+            </div>
+            <div class="post-card">
+                <h3>POST 3</h3>
+                <p>Patrones Arquitectónicos Modernos</p>
+                <div class="count">7</div>
+                <p class="description">Secciones principales</p>
+            </div>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">🏗️ Estructura de Carpetas</h2>
+
+        <div class="structure">proyecto-copilot/
+├── 📄 index.html              → Página de inicio
+├── 📄 README.md               → Documentación original
+├── 📄 README_BLOG.md          → Documentación completa
+│
+├── 📁 posts/
+│   ├── post1.html             → ¿Qué es Arquitectura? (7 secciones)
+│   ├── post2.html             → Estilos Arquitectónicos (8 secciones)
+│   └── post3.html             → Patrones Modernos (7 secciones)
+│
+├── 📁 css/
+│   └── styles.css             → Estilos responsivos y modernos
+│
+├── 📁 js/
+│   └── script.js              → Interactividad y funcionalidades
+│
+└── 📁 assets/                 → Carpeta para recursos futuros
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">✨ Características Principales</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h2>🎨 Diseño Moderno</h2>
+                <p>Interfaz profesional y moderna con colores coherentes, tipografía clara y diseño responsivo que se adapta a cualquier dispositivo.</p>
+                <div class="stats">CSS3 + Flexbox + Grid</div>
+            </div>
+
+            <div class="card">
+                <h2>📱 Totalmente Responsivo</h2>
+                <p>Funciona perfectamente en desktop, tablet y dispositivos móviles. Cada elemento se adapta de forma óptima según el tamaño de pantalla.</p>
+                <div class="stats">Mobile First Design</div>
+            </div>
+
+            <div class="card">
+                <h2>🔄 Navegación Intuitiva</h2>
+                <p>Menú sticky, enlaces internos, tabla de contenidos automática y botones de navegación entre posts para una experiencia fluida.</p>
+                <div class="stats">UX Optimizada</div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Contenido Estructurado</h2>
+                <p>22 secciones principales, 9+ ejemplos reales, 2 tablas comparativas y más de 50 cajas de énfasis para facilitar el aprendizaje.</p>
+                <div class="stats">12,000+ palabras</div>
+            </div>
+
+            <div class="card">
+                <h2>⚡ Sin Dependencias Externas</h2>
+                <p>Todo en HTML5, CSS3 y JavaScript vanilla. Sin frameworks externos, CDN o dependencias. Funciona sin conexión a internet.</p>
+                <div class="stats">100% Local</div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Contenido Educativo Completo</h2>
+                <p>Cada post incluye definiciones, conceptos, ventajas, desventajas, ejemplos reales y conclusiones reflexivas.</p>
+                <div class="stats">Basado en mejores prácticas</div>
+            </div>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">📝 Contenido de Cada Post</h2>
+
+        <div class="grid">
+            <div class="card" style="background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);">
+                <h2>POST 1: Arquitectura Fundamentals</h2>
+                <ul class="features-list">
+                    <li>✓ Definición de Arquitectura</li>
+                    <li>✓ Objetivos principales</li>
+                    <li>✓ Componentes (Módulos, Interfaces, Conectores)</li>
+                    <li>✓ Importancia (Escalabilidad, Mantenibilidad, Rendimiento)</li>
+                    <li>✓ Roles del Arquitecto</li>
+                    <li>✓ 3 Ejemplos Reales</li>
+                    <li>✓ Conclusión reflexiva</li>
+                </ul>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);">
+                <h2>POST 2: Estilos Arquitectónicos</h2>
+                <ul class="features-list">
+                    <li>✓ Definición de Estilo</li>
+                    <li>✓ Monolítico (ventajas/desventajas)</li>
+                    <li>✓ N-Capas</li>
+                    <li>✓ Cliente-Servidor</li>
+                    <li>✓ MVC</li>
+                    <li>✓ Microservicios</li>
+                    <li>✓ Tabla Comparativa</li>
+                    <li>✓ Recomendaciones de uso</li>
+                </ul>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+                <h2>POST 3: Patrones Modernos</h2>
+                <ul class="features-list">
+                    <li>✓ Clean Architecture (4 capas)</li>
+                    <li>✓ Hexagonal (Puertos/Adaptadores)</li>
+                    <li>✓ CQRS (Commands/Queries)</li>
+                    <li>✓ Event Sourcing</li>
+                    <li>✓ Matriz Comparativa</li>
+                    <li>✓ Ejemplos de implementación</li>
+                    <li>✓ Conclusión general</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">🚀 Cómo Acceder</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Opción 1: Python</h2>
+                <p>Desde la carpeta del proyecto, ejecuta:</p>
+                <code style="background: #333; color: #0f0; padding: 10px; border-radius: 5px; display: block; margin: 10px 0;">
+                    python -m http.server 8000
+                </code>
+                <p>Luego abre: <strong>http://localhost:8000</strong></p>
+            </div>
+
+            <div class="card">
+                <h2>Opción 2: VS Code</h2>
+                <p>Instala extensión "Live Server"</p>
+                <p>Click derecho en index.html → "Open with Live Server"</p>
+            </div>
+
+            <div class="card">
+                <h2>Opción 3: Directo</h2>
+                <p>Simplemente haz doble click en index.html</p>
+                <p>(Funciona en navegadores modernos)</p>
+            </div>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">📚 Cómo Estudiar</h2>
+
+        <div style="background: #ecf0f1; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <ol style="color: #2c3e50; line-height: 2;">
+                <li><strong>Comienza con POST 1</strong> para entender conceptos básicos de arquitectura</li>
+                <li><strong>Continúa con POST 2</strong> para explorar diferentes estilos existentes</li>
+                <li><strong>Finaliza con POST 3</strong> para aprender patrones modernos y avanzados</li>
+                <li><strong>Usa la tabla de contenidos</strong> para navegar rápidamente a temas específicos</li>
+                <li><strong>Revisa las tablas comparativas</strong> para tener síntesis rápida</li>
+                <li><strong>Lee los ejemplos reales</strong> para entender aplicación práctica</li>
+                <li><strong>Aplica lo aprendido</strong> en tus proyectos personales</li>
+            </ol>
+        </div>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">💡 Tecnologías Utilizadas</h2>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <tr style="background: #2c3e50; color: white;">
+                <th style="padding: 15px; text-align: left; border: 1px solid #ccc;">Tecnología</th>
+                <th style="padding: 15px; text-align: left; border: 1px solid #ccc;">Uso</th>
+            </tr>
+            <tr style="background: #f9f9f9;">
+                <td style="padding: 15px; border: 1px solid #ccc;"><strong>HTML5</strong></td>
+                <td style="padding: 15px; border: 1px solid #ccc;">Estructura semántica del contenido</td>
+            </tr>
+            <tr>
+                <td style="padding: 15px; border: 1px solid #ccc;"><strong>CSS3</strong></td>
+                <td style="padding: 15px; border: 1px solid #ccc;">Diseño responsivo y moderno</td>
+            </tr>
+            <tr style="background: #f9f9f9;">
+                <td style="padding: 15px; border: 1px solid #ccc;"><strong>JavaScript Vanilla</strong></td>
+                <td style="padding: 15px; border: 1px solid #ccc;">Interactividad sin dependencias</td>
+            </tr>
+            <tr>
+                <td style="padding: 15px; border: 1px solid #ccc;"><strong>CSS Grid</strong></td>
+                <td style="padding: 15px; border: 1px solid #ccc;">Layouts modernos y responsivos</td>
+            </tr>
+            <tr style="background: #f9f9f9;">
+                <td style="padding: 15px; border: 1px solid #ccc;"><strong>Flexbox</strong></td>
+                <td style="padding: 15px; border: 1px solid #ccc;">Alineación y distribución flexible</td>
+            </tr>
+        </table>
+
+        <h2 style="color: #2c3e50; margin-top: 40px; text-align: center;">✅ Lista de Verificación del Proyecto</h2>
+
+        <div style="background: #f0fff4; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #27ae60;">
+            <h3 style="color: #27ae60; margin-bottom: 15px;">Estructura Completada</h3>
+            <ul class="features-list">
+                <li>✓ Carpeta posts/ con 3 archivos HTML</li>
+                <li>✓ Carpeta css/ con estilos completos</li>
+                <li>✓ Carpeta js/ con funcionalidades</li>
+                <li>✓ Página index.html principal</li>
+                <li>✓ Documentación README.md</li>
+            </ul>
+
+            <h3 style="color: #27ae60; margin-bottom: 15px; margin-top: 20px;">Contenido Completado</h3>
+            <ul class="features-list">
+                <li>✓ POST 1: 7 secciones con todos los puntos obligatorios</li>
+                <li>✓ POST 2: 8 secciones con comparativa completa</li>
+                <li>✓ POST 3: 7 secciones con patrones modernos</li>
+                <li>✓ 22 secciones principales en total</li>
+                <li>✓ 9+ ejemplos reales</li>
+                <li>✓ 2 tablas comparativas</li>
+                <li>✓ 50+ cajas de énfasis</li>
+            </ul>
+
+            <h3 style="color: #27ae60; margin-bottom: 15px; margin-top: 20px;">Funcionalidades Implementadas</h3>
+            <ul class="features-list">
+                <li>✓ Diseño responsivo (Mobile, Tablet, Desktop)</li>
+                <li>✓ Navegación sticky</li>
+                <li>✓ Smooth scroll</li>
+                <li>✓ Tabla de contenidos dinámica</li>
+                <li>✓ Guardado de progreso</li>
+                <li>✓ Modo oscuro opcional</li>
+                <li>✓ Botones de copia para ejemplos</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+            <h2>¡Proyecto Completado!</h2>
+            <p style="font-size: 1.1em; margin-top: 10px;">Un blog educativo profesional sobre Arquitectura de Software</p>
+            <p style="margin-top: 20px; opacity: 0.9;">Creado por Dora Milena Muñoz Rivera - UNINCCA</p>
+            <a href="index.html" class="btn" style="background: white; color: #764ba2; margin-top: 20px; text-decoration: none;">
+                → Ir al Blog
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

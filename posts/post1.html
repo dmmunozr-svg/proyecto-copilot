@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 1: ¿Qué es la Arquitectura de Software? - Dora Milena Muñoz Rivera</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Blog de Arquitectura de Software</h1>
+            <p class="author">Dora Milena Muñoz Rivera - UNINCCA</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="post1.html" class="active">POST 1: Arquitectura de Software</a></li>
+                <li><a href="post2.html">POST 2: Estilos Arquitectónicos</a></li>
+                <li><a href="post3.html">POST 3: Patrones Modernos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container post-content">
+        <article class="post-article">
+            <header class="post-header">
+                <h1>¿Qué es la Arquitectura de Software?</h1>
+                <p class="post-meta">POST 1 - Fase 1: Estructura y Contenido</p>
+            </header>
+
+            <section class="post-body">
+                <!-- 1. Definición de Arquitectura de Software -->
+                <section class="post-section">
+                    <h2>1. Definición de Arquitectura de Software</h2>
+                    <p>La <strong>Arquitectura de Software</strong> es el conjunto de decisiones de diseño más importantes tomadas sobre un sistema de software. Se refiere a la estructura organizacional del sistema y a cómo los componentes se relacionan entre sí para lograr los objetivos del negocio.</p>
+                    <p>En términos simples, es el "plano de construcción" de una aplicación: define cómo se organiza el código, cómo se comunican los módulos, y cómo se estructuran los datos. Es una disciplina que combina aspectos de ingeniería de software, diseño y planificación estratégica.</p>
+                </section>
+
+                <!-- 2. Objetivo principal de la arquitectura -->
+                <section class="post-section">
+                    <h2>2. Objetivo Principal de la Arquitectura en un Sistema</h2>
+                    <p>El objetivo principal de la arquitectura de software es <strong>proporcionar un marco sólido y coherente que facilite el desarrollo, mantenimiento, escalabilidad y evolución del software</strong>.</p>
+                    <ul class="key-points">
+                        <li>Reducir complejidad mediante la división en componentes manejables</li>
+                        <li>Facilitar la comunicación entre equipos de desarrollo</li>
+                        <li>Establecer pautas claras para la implementación</li>
+                        <li>Minimizar riesgos técnicos y empresariales</li>
+                        <li>Asegurar que el sistema sea rentable a largo plazo</li>
+                    </ul>
+                </section>
+
+                <!-- 3. Componentes básicos de una arquitectura -->
+                <section class="post-section">
+                    <h2>3. Componentes Básicos de una Arquitectura</h2>
+                    <p>Los componentes fundamentales que conforman cualquier arquitectura de software son:</p>
+
+                    <h3>3.1. Módulos</h3>
+                    <p>Un módulo es una unidad independiente y reutilizable de software que encapsula funcionalidades específicas. Cada módulo tiene:</p>
+                    <ul>
+                        <li>Una responsabilidad clara y bien definida</li>
+                        <li>Interfaces públicas para su comunicación</li>
+                        <li>Implementación interna oculta (encapsulación)</li>
+                        <li>Independencia relativa del resto del sistema</li>
+                    </ul>
+                    <p><strong>Ejemplo:</strong> En una aplicación de e-commerce, podrían existir módulos de Autenticación, Carrito de Compras, Inventario, Pagos, etc.</p>
+
+                    <h3>3.2. Interfaces</h3>
+                    <p>Las interfaces definen los puntos de comunicación entre módulos. Son contratos que especifican:</p>
+                    <ul>
+                        <li>Qué métodos o servicios proporciona un componente</li>
+                        <li>Qué parámetros requieren esos métodos</li>
+                        <li>Qué resultados devuelven</li>
+                        <li>Qué excepciones pueden lanzar</li>
+                    </ul>
+                    <p>Las interfaces bien definidas permiten que los módulos sean independientes y fáciles de probar.</p>
+
+                    <h3>3.3. Conectores</h3>
+                    <p>Los conectores son mecanismos de comunicación y coordinación entre componentes. Incluyen:</p>
+                    <ul>
+                        <li><strong>Llamadas de procedimiento:</strong> Invocación directa de funciones</li>
+                        <li><strong>Paso de mensajes:</strong> Comunicación asincrónica entre componentes</li>
+                        <li><strong>APIs REST:</strong> Comunicación basada en HTTP</li>
+                        <li><strong>Eventos:</strong> Publicación y suscripción de eventos</li>
+                        <li><strong>Buses de datos:</strong> Canales de comunicación centralizados</li>
+                    </ul>
+                </section>
+
+                <!-- 4. Importancia dentro del desarrollo -->
+                <section class="post-section">
+                    <h2>4. Importancia dentro del Desarrollo de Software</h2>
+                    <p>La arquitectura de software es crucial porque:</p>
+
+                    <h3>4.1. Escalabilidad</h3>
+                    <p>Una buena arquitectura permite que el sistema crezca sin perder rendimiento o estructura. Facilita:</p>
+                    <ul>
+                        <li>Agregar nuevas funcionalidades sin afectar las existentes</li>
+                        <li>Aumentar la capacidad del sistema (horizontal y vertical)</li>
+                        <li>Distribuir la carga de trabajo entre múltiples servidores</li>
+                        <li>Manejar un crecimiento en el número de usuarios</li>
+                    </ul>
+
+                    <h3>4.2. Mantenibilidad</h3>
+                    <p>La mantenibilidad se refiere a la facilidad con que el código puede ser modificado, reparado y mejorado:</p>
+                    <ul>
+                        <li>Código organizado y bien estructurado es más fácil de entender</li>
+                        <li>Cambios en una parte no afectan inesperadamente otras áreas</li>
+                        <li>Los nuevos desarrolladores pueden incorporarse más rápidamente</li>
+                        <li>La depuración y corrección de errores es más eficiente</li>
+                        <li>Los costos a largo plazo se reducen considerablemente</li>
+                    </ul>
+
+                    <h3>4.3. Rendimiento</h3>
+                    <p>La arquitectura influye directamente en el rendimiento del sistema:</p>
+                    <ul>
+                        <li>Reduce la latencia mediante optimización de llamadas</li>
+                        <li>Permite implementar estrategias de caché efectivas</li>
+                        <li>Facilita la paralelización y procesamiento distribuido</li>
+                        <li>Miniminiza la transferencia de datos innecesaria</li>
+                        <li>Permite aprovechar mejor los recursos disponibles</li>
+                    </ul>
+                </section>
+
+                <!-- 5. Roles y responsabilidades del Arquitecto -->
+                <section class="post-section">
+                    <h2>5. Roles y Responsabilidades de un Arquitecto de Software</h2>
+                    <p>El Arquitecto de Software es responsable de:</p>
+                    <ul class="key-points">
+                        <li><strong>Análisis de requisitos:</strong> Comprender las necesidades del negocio y técnicas</li>
+                        <li><strong>Diseño de la estructura:</strong> Definir cómo se organizará el sistema</li>
+                        <li><strong>Selección de tecnologías:</strong> Elegir herramientas y plataformas apropiadas</li>
+                        <li><strong>Documentación:</strong> Crear diagramas y documentos que expliquen la arquitectura</li>
+                        <li><strong>Toma de decisiones:</strong> Resolver conflictos entre requisitos contradictorios</li>
+                        <li><strong>Liderazgo técnico:</strong> Guiar al equipo de desarrollo en la implementación</li>
+                        <li><strong>Evaluación y mejora:</strong> Monitorear el sistema y proponer mejoras</li>
+                        <li><strong>Gestión de riesgos:</strong> Identificar y mitigar riesgos técnicos</li>
+                    </ul>
+                </section>
+
+                <!-- 6. Ejemplos básicos de arquitecturas en proyectos reales -->
+                <section class="post-section">
+                    <h2>6. Ejemplos Básicos de Arquitecturas en Proyectos Reales</h2>
+
+                    <h3>6.1. E-Commerce (Tienda en Línea)</h3>
+                    <div class="example-box">
+                        <p><strong>Componentes:</strong></p>
+                        <ul>
+                            <li>Frontend: Interfaz web para navegación y compra</li>
+                            <li>Backend API: Gestión de productos, órdenes, usuarios</li>
+                            <li>Base de datos: Almacenamiento de productos y órdenes</li>
+                            <li>Servicio de pagos: Integración con procesadores de pago</li>
+                            <li>Sistema de notificaciones: Correos y alertas</li>
+                        </ul>
+                    </div>
+
+                    <h3>6.2. Red Social (Facebook, Twitter)</h3>
+                    <div class="example-box">
+                        <p><strong>Componentes:</strong></p>
+                        <ul>
+                            <li>Servicio de usuarios: Perfiles y autenticación</li>
+                            <li>Servicio de posts/tweets: Creación y distribución</li>
+                            <li>Servicio de notificaciones: Alertas en tiempo real</li>
+                            <li>Servicio de búsqueda: Indexación y búsqueda rápida</li>
+                            <li>Servicio de almacenamiento: Imágenes y videos</li>
+                            <li>Analytics: Seguimiento de comportamiento de usuarios</li>
+                        </ul>
+                    </div>
+
+                    <h3>6.3. Aplicación de Streaming (Netflix, Spotify)</h3>
+                    <div class="example-box">
+                        <p><strong>Componentes:</strong></p>
+                        <ul>
+                            <li>Servicio de recomendaciones: Algoritmos de machine learning</li>
+                            <li>Servicio de streaming: Entrega de contenido</li>
+                            <li>Servicio de transcodificación: Conversión de formatos</li>
+                            <li>Servicio de suscripción: Gestión de planes y pagos</li>
+                            <li>Servicio de caché: CDN global para distribución rápida</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 7. Conclusión -->
+                <section class="post-section conclusion">
+                    <h2>7. Conclusión y Reflexión Final</h2>
+                    <p>La Arquitectura de Software es <strong>fundamental en el éxito de cualquier proyecto informático</strong>. No es simplemente un documento teórico, sino una guía práctica que influye en cada decisión de desarrollo.</p>
+                    <p>Una arquitectura bien diseñada:</p>
+                    <ul>
+                        <li>Reduce costos y tiempo de desarrollo</li>
+                        <li>Mejora la calidad y confiabilidad del software</li>
+                        <li>Facilita la evolución y adaptación del sistema</li>
+                        <li>Mejora la experiencia del usuario final</li>
+                        <li>Permite que los equipos trabajen de forma más eficiente</li>
+                    </ul>
+                    <p>Como arquitectos o desarrolladores, debemos reconocer que <strong>invertir tiempo en diseño arquitectónico al inicio del proyecto nos ahorra muchas horas de corrección y refactoring después</strong>. Es una inversión que siempre rinde dividendos.</p>
+                </section>
+            </section>
+
+            <div class="post-navigation">
+                <a href="../index.html" class="nav-btn back">← Volver al Inicio</a>
+                <a href="post2.html" class="nav-btn next">Siguiente POST →</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Dora Milena Muñoz Rivera - UNINCCA. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

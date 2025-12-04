@@ -1,0 +1,622 @@
+/* ========================================
+   ESTILOS GENERALES DEL BLOG
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #2c3e50;
+    --color-secondary: #3498db;
+    --color-accent: #e74c3c;
+    --color-light: #ecf0f1;
+    --color-dark: #2c3e50;
+    --color-success: #27ae60;
+    --color-warning: #f39c12;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-code: 'Courier New', monospace;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: #f5f7fa;
+}
+
+/* ========================================
+   ENCABEZADO (HEADER)
+   ======================================== */
+
+.main-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.author {
+    font-size: 1.1rem;
+    font-weight: 500;
+    opacity: 0.95;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   NAVEGACIÓN
+   ======================================== */
+
+.navbar {
+    background-color: var(--color-primary);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+
+.main-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* ========================================
+   SECCIÓN HERO
+   ======================================== */
+
+.hero {
+    background: white;
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero h2 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* ========================================
+   GRID DE POSTS
+   ======================================== */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.post-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border-top: 4px solid var(--color-secondary);
+    display: flex;
+    flex-direction: column;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.post-header {
+    margin-bottom: 1rem;
+}
+
+.post-header h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.post-date {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.post-excerpt {
+    flex-grow: 1;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.read-more {
+    display: inline-block;
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.read-more:hover {
+    color: var(--color-accent);
+    transform: translateX(5px);
+}
+
+/* ========================================
+   CONTENIDO DE POST (Artículos)
+   ======================================== */
+
+.post-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.post-article {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.post-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--color-light);
+}
+
+.post-header h1 {
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.post-meta {
+    color: var(--color-secondary);
+    font-size: 1rem;
+}
+
+.post-body {
+    line-height: 1.8;
+}
+
+.post-section {
+    margin-bottom: 2.5rem;
+}
+
+.post-section h2 {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+.post-section h3 {
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.post-section h4 {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.post-section p {
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.post-section ul,
+.post-section ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.post-section li {
+    margin-bottom: 0.7rem;
+    color: #555;
+}
+
+.post-section strong {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ========================================
+   ELEMENTOS ESPECIALES
+   ======================================== */
+
+.key-points {
+    background-color: #f0f8ff;
+    border-left: 4px solid var(--color-secondary);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+}
+
+.key-points li {
+    margin-bottom: 0.8rem;
+}
+
+.advantages {
+    background-color: #f0fff4;
+    border-left: 4px solid var(--color-success);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+}
+
+.disadvantages {
+    background-color: #fff5f5;
+    border-left: 4px solid var(--color-accent);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+}
+
+.example-box {
+    background-color: #fffbf0;
+    border-left: 4px solid var(--color-warning);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+}
+
+.example-box p {
+    margin-bottom: 0.8rem;
+    color: #555;
+}
+
+.example-box ul {
+    margin-left: 1.5rem;
+}
+
+.code-example {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    font-family: var(--font-code);
+    font-size: 0.95rem;
+    overflow-x: auto;
+}
+
+/* ========================================
+   TABLAS
+   ======================================== */
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.comparison-table thead {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.comparison-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.comparison-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* ========================================
+   CAPAS Y ESTRUCTURAS VISUALES
+   ======================================== */
+
+.layer-box {
+    background-color: #f5f7fa;
+    border: 2px solid var(--color-secondary);
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.layer-item {
+    background-color: white;
+    border-left: 4px solid var(--color-secondary);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.layer-item h4 {
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.layer-item p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.clean-arch .layer-item {
+    border-left-color: var(--color-secondary);
+}
+
+/* ========================================
+   CONCLUSIÓN
+   ======================================== */
+
+.conclusion {
+    background-color: #f0f8ff;
+    border-left: 5px solid var(--color-secondary);
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+}
+
+.conclusion h2 {
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+.conclusion-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.conclusion-box {
+    background-color: white;
+    border-left: 4px solid var(--color-secondary);
+    padding: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.conclusion-box h3 {
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+}
+
+.conclusion-analysis {
+    background-color: white;
+    border-left: 4px solid var(--color-secondary);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+}
+
+.conclusion-analysis h3 {
+    color: var(--color-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.closing-quote {
+    font-style: italic;
+    color: #555;
+    background-color: #fffbf0;
+    border-left: 4px solid var(--color-warning);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-top: 2rem;
+}
+
+/* ========================================
+   NAVEGACIÓN ENTRE POSTS
+   ======================================== */
+
+.post-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--color-light);
+    gap: 1rem;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.nav-btn.back {
+    background-color: #ecf0f1;
+    color: var(--color-primary);
+}
+
+.nav-btn.back:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.nav-btn.next {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.nav-btn.next:hover {
+    background-color: #2980b9;
+}
+
+/* ========================================
+   PIE DE PÁGINA (FOOTER)
+   ======================================== */
+
+.footer {
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .author {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+
+    .nav-links a {
+        padding: 0.5rem;
+    }
+
+    .post-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .post-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .post-section h3 {
+        font-size: 1.1rem;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .post-navigation {
+        flex-direction: column;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+
+    .comparison-table {
+        font-size: 0.9rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.7rem;
+    }
+
+    .conclusion-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        padding: 2rem 1rem;
+    }
+
+    .header-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .main-container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+    }
+
+    .post-content {
+        padding: 1rem;
+    }
+
+    .nav-content {
+        padding: 0 1rem;
+    }
+
+    .nav-links {
+        gap: 0.3rem;
+    }
+
+    .post-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .example-box,
+    .key-points,
+    .advantages,
+    .disadvantages {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 2: Estilos Arquitectónicos - Dora Milena Muñoz Rivera</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Blog de Arquitectura de Software</h1>
+            <p class="author">Dora Milena Muñoz Rivera - UNINCCA</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="post1.html">POST 1: Arquitectura de Software</a></li>
+                <li><a href="post2.html" class="active">POST 2: Estilos Arquitectónicos</a></li>
+                <li><a href="post3.html">POST 3: Patrones Modernos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container post-content">
+        <article class="post-article">
+            <header class="post-header">
+                <h1>Estilos Arquitectónicos más utilizados</h1>
+                <p class="post-meta">POST 2 - Fase 1: Estructura y Contenido</p>
+            </header>
+
+            <section class="post-body">
+                <!-- 1. Definición de estilo arquitectónico -->
+                <section class="post-section">
+                    <h2>1. Definición de Estilo Arquitectónico</h2>
+                    <p>Un <strong>estilo arquitectónico</strong> es un conjunto de patrones, principios y directrices que definen cómo se organiza la estructura general de un sistema de software. Es un patrón de organización recurrente que describe cómo los componentes se relacionan entre sí.</p>
+                    <p>Cada estilo arquitectónico presenta una forma particular de resolver problemas de diseño, con ventajas y desventajas específicas según el contexto de uso. La selección del estilo correcto es crítica para el éxito del proyecto.</p>
+                </section>
+
+                <!-- 2. Estilo Monolítico -->
+                <section class="post-section">
+                    <h2>2. Estilo Monolítico</h2>
+                    <p>El modelo monolítico es la forma tradicional de construir aplicaciones, donde toda la funcionalidad reside en una única unidad de código.</p>
+
+                    <h3>2.1. Características</h3>
+                    <ul>
+                        <li>Un único ejecutable o proceso que contiene toda la aplicación</li>
+                        <li>Todos los módulos están fuertemente acoplados</li>
+                        <li>Comparten la misma base de datos</li>
+                        <li>Se despliega como una unidad completa</li>
+                        <li>Típicamente escrito en un solo lenguaje de programación</li>
+                    </ul>
+
+                    <h3>2.2. Ventajas</h3>
+                    <ul class="advantages">
+                        <li><strong>Simplicidad inicial:</strong> Fácil de desarrollar y desplegar al inicio</li>
+                        <li><strong>Rendimiento:</strong> Las llamadas entre módulos son simples y rápidas</li>
+                        <li><strong>Debugging:</strong> Es más fácil seguir el flujo de ejecución</li>
+                        <li><strong>Transacciones ACID:</strong> Manejo consistente de datos</li>
+                        <li><strong>Menor complejidad operacional:</strong> Una sola aplicación a gestionar</li>
+                    </ul>
+
+                    <h3>2.3. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li><strong>Escalabilidad limitada:</strong> Solo se puede escalar verticalmente</li>
+                        <li><strong>Flexibilidad reducida:</strong> Cambios en una parte afectan toda la aplicación</li>
+                        <li><strong>Difícil de mantener:</strong> Código cada vez más complejo con el tiempo</li>
+                        <li><strong>Riesgo de fallos:</strong> Un error puede causar caída total del sistema</li>
+                        <li><strong>Limitaciones tecnológicas:</strong> Debe usar una sola tecnología</li>
+                        <li><strong>Despliegues lentos y costosos:</strong> Cambio pequeño requiere redeploy completo</li>
+                    </ul>
+                </section>
+
+                <!-- 3. Arquitectura en Capas (N-Capas) -->
+                <section class="post-section">
+                    <h2>3. Arquitectura en Capas (N-Capas)</h2>
+                    <p>Es una arquitectura que organiza el sistema en capas horizontales, donde cada capa proporciona servicios a la capa superior.</p>
+
+                    <h3>3.1. Características</h3>
+                    <ul>
+                        <li><strong>Capas típicas:</strong> Presentación, Lógica de Negocio, Persistencia, Base de Datos</li>
+                        <li>Cada capa tiene responsabilidades bien definidas</li>
+                        <li>La comunicación es principalmente vertical (capa a capa)</li>
+                        <li>Fácil de entender y organizar</li>
+                        <li>Muy popular en aplicaciones empresariales tradicionales</li>
+                    </ul>
+
+                    <h3>3.2. Estructura Típica</h3>
+                    <div class="example-box">
+                        <p><strong>Capa de Presentación (UI):</strong> Interfaz con el usuario</p>
+                        <p><strong>Capa de Lógica de Negocio:</strong> Reglas y procesos del negocio</p>
+                        <p><strong>Capa de Acceso a Datos:</strong> Consultas a la base de datos</p>
+                        <p><strong>Capa de Base de Datos:</strong> Almacenamiento de datos</p>
+                    </div>
+
+                    <h3>3.3. Ventajas</h3>
+                    <ul class="advantages">
+                        <li>Organización clara y comprensible</li>
+                        <li>Fácil separación de responsabilidades</li>
+                        <li>Permite desarrollar capas en paralelo</li>
+                        <li>Facilita testing de cada capa de forma independiente</li>
+                    </ul>
+
+                    <h3>3.4. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li>Puede llevar a monolitos grandes</li>
+                        <li>Rendimiento reducido por múltiples llamadas entre capas</li>
+                        <li>Difícil de escalar</li>
+                        <li>Cambios en una capa pueden afectar otras</li>
+                    </ul>
+                </section>
+
+                <!-- 4. Arquitectura Cliente-Servidor -->
+                <section class="post-section">
+                    <h2>4. Arquitectura Cliente-Servidor</h2>
+                    <p>Modelo donde la aplicación se divide en dos componentes principales: el cliente (que solicita servicios) y el servidor (que proporciona servicios).</p>
+
+                    <h3>4.1. Características</h3>
+                    <ul>
+                        <li>Separación clara entre cliente y servidor</li>
+                        <li>Comunicación a través de una red (típicamente HTTP/REST)</li>
+                        <li>El servidor centraliza la lógica de negocio</li>
+                        <li>Múltiples clientes pueden conectarse al mismo servidor</li>
+                        <li>Stateless: El servidor no mantiene estado de los clientes</li>
+                    </ul>
+
+                    <h3>4.2. Ventajas</h3>
+                    <ul class="advantages">
+                        <li>Escalabilidad horizontal del servidor</li>
+                        <li>Acceso centralizado a los datos</li>
+                        <li>Seguridad: Control centralizado</li>
+                        <li>Fácil mantenimiento del servidor</li>
+                        <li>Múltiples tipos de clientes (web, móvil, escritorio)</li>
+                    </ul>
+
+                    <h3>4.3. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li>Latencia de red</li>
+                        <li>Dependencia del servidor</li>
+                        <li>Punto único de fallo</li>
+                        <li>Carga de trabajo en el servidor</li>
+                    </ul>
+                </section>
+
+                <!-- 5. Arquitectura MVC -->
+                <section class="post-section">
+                    <h2>5. Arquitectura MVC (Model-View-Controller)</h2>
+                    <p>Patrón arquitectónico que separa una aplicación en tres componentes interconectados para separar las representaciones internas de datos.</p>
+
+                    <h3>5.1. Componentes</h3>
+                    <ul>
+                        <li><strong>Model (Modelo):</strong> Representa los datos y la lógica de negocio</li>
+                        <li><strong>View (Vista):</strong> Presentación de los datos al usuario</li>
+                        <li><strong>Controller (Controlador):</strong> Recibe entrada del usuario y actualiza el modelo</li>
+                    </ul>
+
+                    <h3>5.2. Flujo de Interacción</h3>
+                    <div class="example-box">
+                        <ol>
+                            <li>Usuario interactúa con la Vista</li>
+                            <li>La Vista notifica al Controlador</li>
+                            <li>El Controlador actualiza el Modelo</li>
+                            <li>El Modelo notifica a la Vista</li>
+                            <li>La Vista se actualiza mostrando nuevos datos</li>
+                        </ol>
+                    </div>
+
+                    <h3>5.3. Ventajas</h3>
+                    <ul class="advantages">
+                        <li>Separación clara de responsabilidades</li>
+                        <li>Facilita testing (cada componente se prueba por separado)</li>
+                        <li>Permite trabajar en paralelo en Model, View y Controller</li>
+                        <li>Reutilización de componentes</li>
+                    </ul>
+
+                    <h3>5.4. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li>Puede ser excesivo para aplicaciones simples</li>
+                        <li>Curva de aprendizaje para desarrolladores nuevos</li>
+                        <li>Aumenta la complejidad inicialmente</li>
+                    </ul>
+                </section>
+
+                <!-- 6. Arquitectura de Microservicios -->
+                <section class="post-section">
+                    <h2>6. Arquitectura de Microservicios</h2>
+                    <p>Enfoque moderno donde la aplicación se descompone en servicios pequeños, independientes y altamente especializados que se comunican entre sí.</p>
+
+                    <h3>6.1. Características</h3>
+                    <ul>
+                        <li>Servicios pequeños con responsabilidad única</li>
+                        <li>Cada servicio es una aplicación independiente</li>
+                        <li>Comunicación mediante APIs (típicamente REST o gRPC)</li>
+                        <li>Bases de datos separadas por servicio</li>
+                        <li>Despliegue independiente de cada servicio</li>
+                        <li>Puede usar diferentes tecnologías por servicio</li>
+                    </ul>
+
+                    <h3>6.2. Ventajas</h3>
+                    <ul class="advantages">
+                        <li>Escalabilidad granular: Escalar solo servicios específicos</li>
+                        <li>Flexibilidad tecnológica: Cada servicio puede usar tecnología diferente</li>
+                        <li>Despliegue independiente: Cambios no requieren redeploy completo</li>
+                        <li>Resiliencia: Fallos aislados en un servicio</li>
+                        <li>Facilita equipos pequeños autónomos</li>
+                        <li>Evolución independiente del código</li>
+                    </ul>
+
+                    <h3>6.3. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li>Complejidad operacional aumentada</li>
+                        <li>Latencia de red entre servicios</li>
+                        <li>Consistencia de datos más difícil</li>
+                        <li>Testing distribuido es complejo</li>
+                        <li>Requiere buena infraestructura (contenedores, orquestación)</li>
+                        <li>Debugging más difícil en sistemas distribuidos</li>
+                    </ul>
+                </section>
+
+                <!-- 7. Comparación entre estilos -->
+                <section class="post-section">
+                    <h2>7. Comparación entre Estilos Arquitectónicos</h2>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Monolítico</th>
+                                <th>N-Capas</th>
+                                <th>Cliente-Servidor</th>
+                                <th>MVC</th>
+                                <th>Microservicios</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Complejidad</strong></td>
+                                <td>Baja inicial</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalabilidad</strong></td>
+                                <td>Vertical solamente</td>
+                                <td>Limitada</td>
+                                <td>Horizontal</td>
+                                <td>Limitada</td>
+                                <td>Granular</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenibilidad</strong></td>
+                                <td>Difícil con el tiempo</td>
+                                <td>Buena</td>
+                                <td>Buena</td>
+                                <td>Muy buena</td>
+                                <td>Excelente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rendimiento</strong></td>
+                                <td>Excelente</td>
+                                <td>Bueno</td>
+                                <td>Regular (latencia)</td>
+                                <td>Bueno</td>
+                                <td>Regular (latencia)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flexibilidad Tecnológica</strong></td>
+                                <td>Una sola</td>
+                                <td>Principalmente una</td>
+                                <td>Media</td>
+                                <td>Una sola</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Despliegue</strong></td>
+                                <td>Todo o nada</td>
+                                <td>Completo</td>
+                                <td>Separado</td>
+                                <td>Completo</td>
+                                <td>Independiente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Resiliencia</strong></td>
+                                <td>Baja (punto único fallo)</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 8. Conclusión -->
+                <section class="post-section conclusion">
+                    <h2>8. Conclusión: Cuándo Conviene Cada Estilo</h2>
+
+                    <div class="conclusion-boxes">
+                        <div class="conclusion-box">
+                            <h3>Usa Monolítico cuando:</h3>
+                            <ul>
+                                <li>La aplicación es pequeña o mediana</li>
+                                <li>El equipo es pequeño</li>
+                                <li>Se requiere máximo rendimiento</li>
+                                <li>Las transacciones ACID son críticas</li>
+                            </ul>
+                        </div>
+
+                        <div class="conclusion-box">
+                            <h3>Usa N-Capas cuando:</h3>
+                            <ul>
+                                <li>Aplicación empresarial tradicional</li>
+                                <li>Necesitas separación clara de responsabilidades</li>
+                                <li>Requieres testing a nivel de capas</li>
+                                <li>La escalabilidad no es crítica</li>
+                            </ul>
+                        </div>
+
+                        <div class="conclusion-box">
+                            <h3>Usa Cliente-Servidor cuando:</h3>
+                            <ul>
+                                <li>Necesitas múltiples tipos de clientes</li>
+                                <li>Requieres seguridad centralizada</li>
+                                <li>Los datos deben estar centralizados</li>
+                                <li>Necesitas escalabilidad horizontal</li>
+                            </ul>
+                        </div>
+
+                        <div class="conclusion-box">
+                            <h3>Usa MVC cuando:</h3>
+                            <ul>
+                                <li>Desarrollas aplicaciones web interactivas</li>
+                                <li>Quieres separación clara UI/Lógica</li>
+                                <li>Necesitas facilidad de testing</li>
+                                <li>El equipo necesita trabajar en paralelo</li>
+                            </ul>
+                        </div>
+
+                        <div class="conclusion-box">
+                            <h3>Usa Microservicios cuando:</h3>
+                            <ul>
+                                <li>La aplicación es grande y compleja</li>
+                                <li>El equipo es grande y distribuido</li>
+                                <li>Necesitas escalabilidad granular</li>
+                                <li>Requieres despliegues independientes</li>
+                                <li>Tienes infraestructura moderna (contenedores)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p><strong>Recuerda:</strong> No existe un estilo perfecto. La mejor arquitectura es la que se adapta a tus necesidades específicas, considerando el tamaño del equipo, los requisitos del negocio, la complejidad del sistema y los recursos disponibles.</p>
+                </section>
+            </section>
+
+            <div class="post-navigation">
+                <a href="post1.html" class="nav-btn back">← POST Anterior</a>
+                <a href="post3.html" class="nav-btn next">Siguiente POST →</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Dora Milena Muñoz Rivera - UNINCCA. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

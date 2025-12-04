@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST 3: Patrones Arquitectónicos Modernos - Dora Milena Muñoz Rivera</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Blog de Arquitectura de Software</h1>
+            <p class="author">Dora Milena Muñoz Rivera - UNINCCA</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="post1.html">POST 1: Arquitectura de Software</a></li>
+                <li><a href="post2.html">POST 2: Estilos Arquitectónicos</a></li>
+                <li><a href="post3.html" class="active">POST 3: Patrones Modernos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container post-content">
+        <article class="post-article">
+            <header class="post-header">
+                <h1>Patrones Arquitectónicos Modernos</h1>
+                <p class="post-meta">POST 3 - Fase 1: Estructura y Contenido</p>
+            </header>
+
+            <section class="post-body">
+                <!-- 1. Definición de patrón arquitectónico -->
+                <section class="post-section">
+                    <h2>1. Definición de Patrón Arquitectónico</h2>
+                    <p>Un <strong>patrón arquitectónico</strong> es una solución reutilizable a un problema común en el diseño arquitectónico de software. Es un patrón de mayor nivel que un patrón de diseño, que aborda la estructura general del sistema completo.</p>
+                    <p>Los patrones arquitectónicos modernos surgieron como respuesta a los desafíos de crear sistemas escalables, mantenibles y flexibles en la era de la computación distribuida, microservicios y aplicaciones en la nube.</p>
+                    <p>Los tres patrones que exploraremos a continuación representan enfoques innovadores para diseñar sistemas complejos de software.</p>
+                </section>
+
+                <!-- 2. Patrón Clean Architecture -->
+                <section class="post-section">
+                    <h2>2. Patrón Clean Architecture</h2>
+                    <p>Propuesto por Robert C. Martin (Uncle Bob), Clean Architecture es un enfoque que pone énfasis en la independencia de marcos de trabajo, bases de datos y detalles de implementación.</p>
+
+                    <h3>2.1. Principios Fundamentales</h3>
+                    <ul class="key-points">
+                        <li><strong>Independencia de marcos:</strong> La arquitectura no debe depender de un framework específico</li>
+                        <li><strong>Testeable:</strong> Las reglas de negocio pueden ser probadas sin UI, BD o web server</li>
+                        <li><strong>Independencia de UI:</strong> La interfaz de usuario puede cambiar fácilmente</li>
+                        <li><strong>Independencia de BD:</strong> La base de datos es un detalle de implementación</li>
+                        <li><strong>Independencia de agencias externas:</strong> Las reglas de negocio no conocen el mundo exterior</li>
+                    </ul>
+
+                    <h3>2.2. Estructura en Capas (Círculos Concéntricos)</h3>
+                    <p>Clean Architecture utiliza una estructura de círculos concéntricos:</p>
+
+                    <div class="layer-box clean-arch">
+                        <div class="layer-item">
+                            <h4>Capa 1: Entidades (Entity)</h4>
+                            <p>Contiene las reglas de negocio más críticas y generales. Son objetos de negocio puro sin dependencias externas.</p>
+                        </div>
+                        <div class="layer-item">
+                            <h4>Capa 2: Casos de Uso (Use Cases)</h4>
+                            <p>Contiene la lógica de negocio específica de la aplicación. Orquesta las entidades para llevar a cabo procesos del negocio.</p>
+                        </div>
+                        <div class="layer-item">
+                            <h4>Capa 3: Adaptadores de Interfaz (Interface Adapters)</h4>
+                            <p>Convierte datos entre los formatos convenientes para los casos de uso y agencias externas como BD, web, UI.</p>
+                        </div>
+                        <div class="layer-item">
+                            <h4>Capa 4: Marcos y Drivers (Frameworks & Drivers)</h4>
+                            <p>Los detalles: Web, BD, UI, frameworks. Aquí reside toda la complejidad técnica.</p>
+                        </div>
+                    </div>
+
+                    <h3>2.3. Propósito y Beneficios</h3>
+                    <ul class="advantages">
+                        <li><strong>Testabilidad:</strong> Los casos de uso pueden probarse sin la interfaz o base de datos</li>
+                        <li><strong>Flexibilidad:</strong> Los detalles técnicos pueden cambiar sin afectar la lógica de negocio</li>
+                        <li><strong>Independencia:</strong> No depende de tecnologías específicas</li>
+                        <li><strong>Mantenibilidad:</strong> La estructura clara facilita el entendimiento y mantenimiento</li>
+                        <li><strong>Durabilidad:</strong> La aplicación será relevante por más tiempo</li>
+                    </ul>
+
+                    <h3>2.4. Casos de Uso</h3>
+                    <ul>
+                        <li>Aplicaciones empresariales complejas y de largo plazo</li>
+                        <li>Sistemas que necesiten múltiples interfaces (web, móvil, API)</li>
+                        <li>Proyectos donde la lógica de negocio es central y debe protegerse</li>
+                        <li>Equipos que requieren código altamente testeable</li>
+                    </ul>
+
+                    <h3>2.5. Desventajos</h3>
+                    <ul class="disadvantages">
+                        <li>Puede ser excesiva para aplicaciones simples</li>
+                        <li>Requiere entendimiento profundo del patrón</li>
+                        <li>Aumenta la cantidad de clases y capas</li>
+                        <li>Curva de aprendizaje pronunciada para el equipo</li>
+                    </ul>
+                </section>
+
+                <!-- 3. Arquitectura Hexagonal (Puertos y Adaptadores) -->
+                <section class="post-section">
+                    <h2>3. Arquitectura Hexagonal (Puertos y Adaptadores)</h2>
+                    <p>También conocida como "Ports and Adapters", fue propuesta por Alistair Cockburn. Se centra en aislar la lógica de negocio del acceso a los datos y presentación.</p>
+
+                    <h3>3.1. Concepto Central</h3>
+                    <p>La idea principal es que <strong>la aplicación debe poder funcionar sin conocer si se conecta a una base de datos real, un sistema de archivos, una API externa o un simulador</strong>.</p>
+
+                    <h3>3.2. Componentes Principales</h3>
+
+                    <h4>Puertos (Ports)</h4>
+                    <p>Son interfaces que definen los puntos de entrada y salida de la aplicación:</p>
+                    <ul>
+                        <li><strong>Puertos de entrada (Primary Ports):</strong> Definen cómo otros sistemas pueden interactuar con nuestra aplicación</li>
+                        <li><strong>Puertos de salida (Secondary Ports):</strong> Definen cómo nuestra aplicación interactúa con servicios externos</li>
+                    </ul>
+
+                    <h4>Adaptadores (Adapters)</h4>
+                    <p>Implementan los puertos para sistemas específicos:</p>
+                    <ul>
+                        <li><strong>Adaptadores de entrada:</strong> Controllers, APIs REST, CLI</li>
+                        <li><strong>Adaptadores de salida:</strong> Repositorios de BD, clientes HTTP, servicios de correo</li>
+                    </ul>
+
+                    <h3>3.3. Estructura Hexagonal Típica</h3>
+                    <div class="example-box">
+                        <p><strong>Centro (Hexágono):</strong> Lógica de negocio pura</p>
+                        <p><strong>Lados del Hexágono:</strong> Puertos (interfaces)</p>
+                        <p><strong>Afuera del Hexágono:</strong> Adaptadores (implementaciones concretas)</p>
+                    </div>
+
+                    <h3>3.4. Ventajas</h3>
+                    <ul class="advantages">
+                        <li><strong>Aislamiento:</strong> Lógica de negocio completamente aislada</li>
+                        <li><strong>Testabilidad:</strong> Fácil crear mocks de los adaptadores</li>
+                        <li><strong>Flexibilidad:</strong> Cambiar de tecnología sin afectar la lógica</li>
+                        <li><strong>Claridad:</strong> Los puntos de integración son explícitos</li>
+                        <li><strong>Reusabilidad:</strong> La misma lógica con diferentes adaptadores</li>
+                    </ul>
+
+                    <h3>3.5. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li>Puede resultar en muchas interfaces y adaptadores</li>
+                        <li>Requiere diseño cuidadoso de puertos</li>
+                        <li>Para aplicaciones simples puede ser excesiva</li>
+                        <li>Complejidad inicial más alta</li>
+                    </ul>
+
+                    <h3>3.6. Ejemplo Práctico</h3>
+                    <div class="code-example">
+                        <p><strong>Puerto de entrada:</strong> Interfaz UserController</p>
+                        <p><strong>Adaptador de entrada:</strong> REST API que implementa UserController</p>
+                        <p><strong>Lógica de negocio:</strong> Caso de uso CreateUser</p>
+                        <p><strong>Puerto de salida:</strong> Interfaz UserRepository</p>
+                        <p><strong>Adaptador de salida:</strong> MySQLUserRepository o MongoUserRepository</p>
+                    </div>
+                </section>
+
+                <!-- 4. Patrón CQRS (Command Query Responsibility Segregation) -->
+                <section class="post-section">
+                    <h2>4. Patrón CQRS (Command Query Responsibility Segregation)</h2>
+                    <p>CQRS es un patrón que propone separar las operaciones de lectura (queries) de las operaciones de escritura (commands) en modelos distintos.</p>
+
+                    <h3>4.1. Concepto Fundamental</h3>
+                    <p>La idea central de CQRS es que <strong>las operaciones que modifican datos y las que los leen tienen requisitos muy diferentes</strong>. Optimizarlas por separado puede mejorar significativamente el rendimiento y la flexibilidad.</p>
+
+                    <h3>4.2. Componentes</h3>
+
+                    <h4>Commands (Comandos)</h4>
+                    <p>Representan acciones que modifican el estado:</p>
+                    <ul>
+                        <li>CreateUserCommand</li>
+                        <li>UpdateProductCommand</li>
+                        <li>DeleteOrderCommand</li>
+                    </ul>
+
+                    <h4>Queries (Consultas)</h4>
+                    <p>Representan solicitudes de información sin efectos secundarios:</p>
+                    <ul>
+                        <li>GetUserByIdQuery</li>
+                        <li>ListAllProductsQuery</li>
+                        <li>GetOrderHistoryQuery</li>
+                    </ul>
+
+                    <h3>4.3. Estructura Típica de CQRS</h3>
+                    <div class="example-box">
+                        <p><strong>Lado de Escritura (Write Model):</strong></p>
+                        <ul>
+                            <li>Recibe comandos</li>
+                            <li>Modifica la base de datos principal</li>
+                            <li>Publica eventos de dominio</li>
+                        </ul>
+                        <p><strong>Lado de Lectura (Read Model):</strong></p>
+                        <ul>
+                            <li>Recibe consultas</li>
+                            <li>Lee desde modelos de lectura optimizados</li>
+                            <li>Se actualiza mediante eventos del lado de escritura</li>
+                        </ul>
+                    </div>
+
+                    <h3>4.4. Ventajas</h3>
+                    <ul class="advantages">
+                        <li><strong>Optimización independiente:</strong> Optimizar lectura y escritura por separado</li>
+                        <li><strong>Escalabilidad:</strong> Escalar el modelo de lectura sin afectar escritura</li>
+                        <li><strong>Rendimiento:</strong> Las consultas pueden ser muy rápidas usando caché</li>
+                        <li><strong>Flexibilidad:</strong> Usar diferentes BD para lectura y escritura</li>
+                        <li><strong>Simplicidad en consultas complejas:</strong> Modelo de lectura optimizado específicamente</li>
+                        <li><strong>Auditoría natural:</strong> Los eventos proporcionan un historial completo</li>
+                    </ul>
+
+                    <h3>4.5. Desventajas</h3>
+                    <ul class="disadvantages">
+                        <li><strong>Eventual consistency:</strong> Los modelos de lectura pueden estar desactualizados</li>
+                        <li><strong>Complejidad aumentada:</strong> Necesita sincronización entre modelos</li>
+                        <li><strong>Overhead operacional:</strong> Más infraestructura que mantener</li>
+                        <li><strong>Curva de aprendizaje:</strong> Concepto no trivial para el equipo</li>
+                        <li><strong>Debugging más difícil:</strong> Estados distribuidos entre modelos</li>
+                    </ul>
+
+                    <h3>4.6. Caso de Uso Ideal</h3>
+                    <div class="example-box">
+                        <p><strong>Sistema de análisis:</strong> Muchas lecturas, pocas escrituras</p>
+                        <p><strong>Aplicación de redes sociales:</strong> Múltiples vistas del mismo dato</p>
+                        <p><strong>Sistema de reportes:</strong> Necesidad de diferentes perspectivas de datos</p>
+                    </div>
+
+                    <h3>4.7. Ejemplo de Implementación Moderna</h3>
+                    <p>CQRS se implementa frecuentemente con Event Sourcing:</p>
+                    <ul>
+                        <li>Los comandos generan eventos</li>
+                        <li>Los eventos se persisten en un Event Store</li>
+                        <li>Los proyectores (projectors) consumen eventos y actualizan el modelo de lectura</li>
+                        <li>Las queries leen del modelo de lectura optimizado</li>
+                    </ul>
+                </section>
+
+                <!-- 5. Comparación de Ventajas y Desventajas -->
+                <section class="post-section">
+                    <h2>5. Ventajas y Desventajas de Cada Patrón</h2>
+                    
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Clean Architecture</th>
+                                <th>Hexagonal</th>
+                                <th>CQRS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Complejidad</strong></td>
+                                <td>Media-Alta</td>
+                                <td>Media</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Curva de Aprendizaje</strong></td>
+                                <td>Pronunciada</td>
+                                <td>Moderada</td>
+                                <td>Muy pronunciada</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Testabilidad</strong></td>
+                                <td>Excelente</td>
+                                <td>Excelente</td>
+                                <td>Buena</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalabilidad</strong></td>
+                                <td>Buena</td>
+                                <td>Buena</td>
+                                <td>Excelente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenibilidad</strong></td>
+                                <td>Excelente</td>
+                                <td>Excelente</td>
+                                <td>Buena (con experiencia)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rendimiento</strong></td>
+                                <td>Bueno</td>
+                                <td>Bueno</td>
+                                <td>Muy bueno (lectura)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cuando usar</strong></td>
+                                <td>Lógica de negocio compleja, múltiples interfaces</td>
+                                <td>Aislar de dependencias externas, testing</td>
+                                <td>Muchas lecturas, requisitos de escalabilidad extrema</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 6. Ejemplos de Aplicación en Proyectos Modernos -->
+                <section class="post-section">
+                    <h2>6. Ejemplos de Aplicación en Proyectos Modernos</h2>
+
+                    <h3>6.1. Clean Architecture en Proyecto Real</h3>
+                    <div class="example-box">
+                        <p><strong>Ejemplo: Sistema de Gestión Bancaria</strong></p>
+                        <p><strong>Entidades:</strong> Cuenta, Usuario, Transacción</p>
+                        <p><strong>Casos de Uso:</strong> TransferirDinero, Depósito, Retiro</p>
+                        <p><strong>Adaptadores:</strong> REST API, Web UI, Mobile App, Base de Datos SQL</p>
+                        <p><strong>Beneficio:</strong> La lógica de negocio bancaria es independiente de cómo se acceda (web, móvil, etc.)</p>
+                    </div>
+
+                    <h3>6.2. Arquitectura Hexagonal en Proyecto Real</h3>
+                    <div class="example-box">
+                        <p><strong>Ejemplo: Plataforma de E-commerce</strong></p>
+                        <p><strong>Núcleo:</strong> Lógica de carrito de compras y inventario</p>
+                        <p><strong>Puertos de entrada:</strong> REST API, GraphQL, CLI Admin</p>
+                        <p><strong>Puertos de salida:</strong> Integración con Stripe, SendGrid, S3</p>
+                        <p><strong>Beneficio:</strong> Cambiar de proveedor de pagos es solo cambiar un adaptador</p>
+                    </div>
+
+                    <h3>6.3. CQRS en Proyecto Real</h3>
+                    <div class="example-box">
+                        <p><strong>Ejemplo: Sistema de Análisis de Redes Sociales</strong></p>
+                        <p><strong>Escritura:</strong> Base de datos de eventos, registra cada usuario, post, comentario</p>
+                        <p><strong>Lectura:</strong> Múltiples bases de datos optimizadas: trending topics, estadísticas, recomendaciones</p>
+                        <p><strong>Beneficio:</strong> Dashboard de analítica extremadamente rápido, escala independientemente</p>
+                    </div>
+
+                    <h3>6.4. Combinación de Patrones</h3>
+                    <p>En proyectos complejos modernos es común combinar estos patrones:</p>
+                    <ul>
+                        <li><strong>Clean Architecture + Hexagonal:</strong> Aprovecha el aislamiento de Hexagonal con la estructura clara de Clean</li>
+                        <li><strong>Clean Architecture + CQRS:</strong> Usa CQRS para los casos de uso que necesitan mucha lectura</li>
+                        <li><strong>Hexagonal + CQRS + Event Sourcing:</strong> Patrón completo para sistemas de alta complejidad</li>
+                    </ul>
+                </section>
+
+                <!-- 7. Conclusión General -->
+                <section class="post-section conclusion">
+                    <h2>7. Conclusión General: Comparación de los Tres Patrones</h2>
+
+                    <div class="conclusion-analysis">
+                        <h3>Clean Architecture</h3>
+                        <p><strong>Mejor para:</strong> Aplicaciones empresariales complejas donde la lógica de negocio es el centro del universo.</p>
+                        <p><strong>Fortaleza principal:</strong> Protege la lógica de negocio de detalles técnicos cambiantes.</p>
+                        <p><strong>Adopción:</strong> Requiere compromiso del equipo, pero los beneficios a largo plazo son significativos.</p>
+                    </div>
+
+                    <div class="conclusion-analysis">
+                        <h3>Arquitectura Hexagonal</h3>
+                        <p><strong>Mejor para:</strong> Sistemas que necesitan integrarse con múltiples sistemas externos.</p>
+                        <p><strong>Fortaleza principal:</strong> Aisla completamente la aplicación de sus dependencias externas.</p>
+                        <p><strong>Adopción:</strong> Más sencilla que Clean Architecture, con beneficios inmediatos en testing.</p>
+                    </div>
+
+                    <div class="conclusion-analysis">
+                        <h3>Patrón CQRS</h3>
+                        <p><strong>Mejor para:</strong> Sistemas con requisitos de escalabilidad extrema o patrones de uso asimétricamente lectura-pesada.</p>
+                        <p><strong>Fortaleza principal:</strong> Permite optimizaciones independientes, rendimiento excepcional en lecturas.</p>
+                        <p><strong>Adopción:</strong> Complejomente de implementar correctamente, pero transforma sistemas con alta carga.</p>
+                    </div>
+
+                    <h3>Recomendaciones Finales</h3>
+                    <ul class="key-points">
+                        <li><strong>Empieza simple:</strong> No todos los proyectos necesitan estos patrones. Comienza con la complejidad adecuada.</li>
+                        <li><strong>Entiende el problema primero:</strong> La arquitectura debe adaptarse al problema, no al revés.</li>
+                        <li><strong>No es blanco o negro:</strong> Puedes adoptar principios de estos patrones gradualmete.</li>
+                        <li><strong>Refactoriza cuando sea necesario:</strong> A medida que el proyecto crece, puedes adoptar patrones más sofisticados.</li>
+                        <li><strong>Educa al equipo:</strong> El éxito de estos patrones depende del entendimiento del equipo.</li>
+                        <li><strong>Mide resultados:</strong> Busca métricas: time-to-market, número de bugs, mantenibilidad del código.</li>
+                    </ul>
+
+                    <p class="closing-quote"><strong>Los patrones arquitectónicos no son un fin en sí mismo, sino herramientas para construir sistemas que evolucionen, escalen y se mantengan de forma sostenible en el tiempo. El verdadero arte está en saber cuándo y cómo aplicarlos.</strong></p>
+                </section>
+            </section>
+
+            <div class="post-navigation">
+                <a href="post2.html" class="nav-btn back">← POST Anterior</a>
+                <a href="../index.html" class="nav-btn next">Volver al Inicio →</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Dora Milena Muñoz Rivera - UNINCCA. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
